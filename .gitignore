@@ -1,0 +1,5 @@
+db.sqlite3
+.github
+.env
+venv
+__pychache__
