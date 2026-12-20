@@ -1,4 +1,4 @@
-name: Django CI Pipeline
+name: stdApp CI Pipeline
 
 # Events that trigger the workflow
 on:
