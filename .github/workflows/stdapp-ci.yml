@@ -1,0 +1,44 @@
+name: Django CI Pipeline
+
+# Events that trigger the workflow
+on:
+  push:
+    branches: [ "main" ]
+
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+
+  test:
+
+    # Operating system for the pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Download repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Step 4: Check Django configuration
+      - name: Django system check
+        run: |
+          python manage.py check
+
+      # Step 5: Run automated tests
+      - name: Run Django tests
+        run: |
+          python manage.py test
